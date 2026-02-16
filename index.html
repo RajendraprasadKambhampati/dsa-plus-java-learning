@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>168-Day Java & DSA Learning Journey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>JAVA & DSA MASTERY</h1>
+            <span class="nav-subtitle">168-Day Journey</span>
+        </div>
+        <div class="nav-links">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+            <a href="#daily-plan" class="nav-link" data-section="daily-plan">Daily Plan</a>
+            <a href="#problems" class="nav-link" data-section="problems">Problems</a>
+            <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+            <a href="#notes" class="nav-link" data-section="notes">Notes</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h2>Your Progress Dashboard</h2>
+                <p class="section-subtitle">Track your journey to mastery</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <h3 id="daysCompleted">0</h3>
+                        <p>Days Completed</p>
+                        <div class="stat-progress">
+                            <div class="stat-progress-bar" id="daysProgress"></div>
+                        </div>
+                        <span class="stat-label">of 168 days</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💻</div>
+                    <div class="stat-content">
+                        <h3 id="problemsSolved">0</h3>
+                        <p>Problems Solved</p>
+                        <div class="problem-breakdown">
+                            <span class="easy">Easy: <strong id="easyCount">0</strong></span>
+                            <span class="medium">Medium: <strong id="mediumCount">0</strong></span>
+                            <span class="hard">Hard: <strong id="hardCount">0</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚀</div>
+                    <div class="stat-content">
+                        <h3 id="projectsCompleted">0</h3>
+                        <p>Projects Completed</p>
+                        <div class="stat-label">Hands-on experience</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <h3 id="hoursStudied">0</h3>
+                        <p>Hours Studied</p>
+                        <div class="stat-label">Total learning time</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-content">
+                        <h3 id="currentStreak">0</h3>
+                        <p>Day Streak</p>
+                        <div class="stat-label">Keep it going!</div>
+                    </div>
+                </div>
+
+                <div class="stat-card phase-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3 id="currentPhase">Foundation</h3>
+                        <p>Current Phase</p>
+                        <div class="stat-label" id="phaseProgress">Phase 1 of 4</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-sections">
+                <div class="dashboard-card">
+                    <h3>Phase Progress</h3>
+                    <div class="phase-progress-list">
+                        <div class="phase-item">
+                            <div class="phase-header">
+                                <span class="phase-name">Phase 1: Foundation</span>
+                                <span class="phase-days" id="phase1Progress">0/28</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="phase1Bar"></div>
+                            </div>
+                        </div>
+                        <div class="phase-item">
+                            <div class="phase-header">
+                                <span class="phase-name">Phase 2: Intermediate</span>
+                                <span class="phase-days" id="phase2Progress">0/42</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="phase2Bar"></div>
+                            </div>
+                        </div>
+                        <div class="phase-item">
+                            <div class="phase-header">
+                                <span class="phase-name">Phase 3: Advanced</span>
+                                <span class="phase-days" id="phase3Progress">0/42</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="phase3Bar"></div>
+                            </div>
+                        </div>
+                        <div class="phase-item">
+                            <div class="phase-header">
+                                <span class="phase-name">Phase 4: Mastery</span>
+                                <span class="phase-days" id="phase4Progress">0/56</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="phase4Bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Recent Activity</h3>
+                    <div id="recentActivity" class="activity-list">
+                        <p class="empty-state">Start your journey to see recent activity!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="exportData()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Export Progress
+                </button>
+                <button class="btn btn-secondary" onclick="importData()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                    Import Progress
+                </button>
+                <input type="file" id="importFile" style="display: none;" accept=".json">
+            </div>
+        </section>
+
+        <!-- DAILY PLAN SECTION -->
+        <section id="daily-plan" class="section">
+            <div class="section-header">
+                <h2>168-Day Learning Plan</h2>
+                <p class="section-subtitle">Your roadmap to Java & DSA mastery</p>
+            </div>
+
+            <div class="filter-controls">
+                <select id="phaseFilter" class="filter-select">
+                    <option value="all">All Phases</option>
+                    <option value="1">Phase 1: Foundation</option>
+                    <option value="2">Phase 2: Intermediate</option>
+                    <option value="3">Phase 3: Advanced</option>
+                    <option value="4">Phase 4: Mastery</option>
+                </select>
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">All Status</option>
+                    <option value="completed">Completed</option>
+                    <option value="not-started">Not Started</option>
+                </select>
+                <input type="search" id="daySearch" class="search-input" placeholder="Search days...">
+            </div>
+
+            <div id="daysContainer" class="days-container">
+                <!-- Days will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- PROBLEMS SECTION -->
+        <section id="problems" class="section">
+            <div class="section-header">
+                <h2>Problem Tracker</h2>
+                <p class="section-subtitle">Track your LeetCode journey</p>
+            </div>
+
+            <button class="btn btn-primary" onclick="showAddProblemModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Add Problem
+            </button>
+
+            <div class="filter-controls">
+                <select id="difficultyFilter" class="filter-select">
+                    <option value="all">All Difficulties</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+                <select id="solvedFilter" class="filter-select">
+                    <option value="all">All Problems</option>
+                    <option value="true">Solved</option>
+                    <option value="false">Unsolved</option>
+                </select>
+                <input type="search" id="problemSearch" class="search-input" placeholder="Search problems...">
+            </div>
+
+            <div id="problemsContainer" class="problems-container">
+                <!-- Problems will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section">
+            <div class="section-header">
+                <h2>Project Portfolio</h2>
+                <p class="section-subtitle">Build and showcase your work</p>
+            </div>
+
+            <button class="btn btn-primary" onclick="showAddProjectModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Add Project
+            </button>
+
+            <div id="projectsContainer" class="projects-grid">
+                <!-- Projects will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- NOTES SECTION -->
+        <section id="notes" class="section">
+            <div class="section-header">
+                <h2>Study Notes</h2>
+                <p class="section-subtitle">Document your learning</p>
+            </div>
+
+            <button class="btn btn-primary" onclick="showAddNoteModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Add Note
+            </button>
+
+            <div class="filter-controls">
+                <select id="noteTopicFilter" class="filter-select">
+                    <option value="all">All Topics</option>
+                    <option value="Java">Java</option>
+                    <option value="DSA">Data Structures</option>
+                    <option value="Algorithms">Algorithms</option>
+                    <option value="Patterns">Patterns</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="search" id="noteSearch" class="search-input" placeholder="Search notes...">
+            </div>
+
+            <div id="notesContainer" class="notes-container">
+                <!-- Notes will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- MODALS -->
+    <!-- Day Details Modal -->
+    <div id="dayModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeDayModal()">&times;</span>
+            <h2 id="modalDayTitle">Day 1</h2>
+            <div id="modalDayContent"></div>
+        </div>
+    </div>
+
+    <!-- Add Problem Modal -->
+    <div id="addProblemModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAddProblemModal()">&times;</span>
+            <h2>Add Problem</h2>
+            <form id="addProblemForm" onsubmit="addProblem(event)">
+                <div class="form-group">
+                    <label>Problem Name</label>
+                    <input type="text" id="problemName" required>
+                </div>
+                <div class="form-group">
+                    <label>Difficulty</label>
+                    <select id="problemDifficulty" required>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Topic</label>
+                    <input type="text" id="problemTopic" placeholder="e.g., Arrays, Trees, DP">
+                </div>
+                <div class="form-group">
+                    <label>LeetCode Link</label>
+                    <input type="url" id="problemLink" placeholder="https://leetcode.com/problems/...">
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="problemNotes" rows="3"></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="problemSolved">
+                        Mark as Solved
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Problem</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div id="addProjectModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAddProjectModal()">&times;</span>
+            <h2>Add Project</h2>
+            <form id="addProjectForm" onsubmit="addProject(event)">
+                <div class="form-group">
+                    <label>Project Name</label>
+                    <input type="text" id="projectName" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="projectDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Technologies Used</label>
+                    <input type="text" id="projectTech" placeholder="e.g., Java, Spring Boot, MySQL">
+                </div>
+                <div class="form-group">
+                    <label>GitHub Link</label>
+                    <input type="url" id="projectGithub" placeholder="https://github.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="projectStatus">
+                        <option value="Planning">Planning</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Project</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Note Modal -->
+    <div id="addNoteModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAddNoteModal()">&times;</span>
+            <h2>Add Note</h2>
+            <form id="addNoteForm" onsubmit="addNote(event)">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="noteTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Topic</label>
+                    <select id="noteTopic" required>
+                        <option value="Java">Java</option>
+                        <option value="DSA">Data Structures</option>
+                        <option value="Algorithms">Algorithms</option>
+                        <option value="Patterns">Patterns</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="noteContent" rows="8" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Note</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
